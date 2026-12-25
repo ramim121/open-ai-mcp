@@ -1,128 +1,81 @@
-# openai-image-remote-mcp
+# OpenAI image MCP server
 
-A **remote** MCP server (Streamable HTTP) that generates and edits images with **your** OpenAI
-API key, hosts the results on **Vercel Blob**, and returns **public image URLs**. Built to be added
-as a **custom connector on claude.ai** so cloud features (Design / Cowork, projects, web chat) can
-generate real images and embed them into pages, slides, and documents.
+A remote MCP server that gives Claude OpenAI's image models. It makes and edits images with **your** OpenAI key, stores
+them in **Vercel Blob** and returns **public URLs** that work in pages, slides and documents. It is built for one person,
+as a custom connector on claude.ai.
 
-The local stdio version (`../openai-image-mcp`) only works in desktop apps. This one works in the
-cloud because Claude's servers can reach it over HTTPS.
+## Tools
 
----
+| Tool | What it does | Costs money |
+| --- | --- | --- |
+| `generate_image` | Makes 1 to 4 images from a prompt | Yes |
+| `edit_image` | Changes an image, or combines up to 16, with an optional mask | Yes |
+| `list_images` | Lists and searches past images, newest first | No |
+| `delete_image` | Permanently deletes images this server made | No |
+| `server_status` | Checks the key, the models and the storage | No |
 
-## What you get
+Both image tools take `model`, `size`, `quality`, `complexity`, `background`, `output_format` (png, webp, jpeg, svg, gif),
+`output_compression`, `n`, `frame_count`, `frame_duration_ms` and `include_base64`. Each result has the URL, a small
+preview, the time taken and the estimated cost.
 
-Two tools:
+SVG and GIF depend on what OpenAI has enabled for your account. If SVG fails and asks for `svg.model`, set
+`OPENAI_SVG_MODEL`.
 
-- `generate_image(prompt, size?, quality?, n?)` → returns a public PNG URL (+ inline preview)
-- `edit_image(image_url, prompt, mask_url?, size?, quality?)` → edits an image by URL, returns a new URL
+### Which model runs
 
-Images are returned as **URLs** (not local files) so Claude can drop them straight into `<img src>`.
+`model: auto` picks **GPT Image 2.6 Sunburst** for edits, Bengali text and `high` or better quality, and **GPT Image 2.6
+Flare** for everything else. Both have the same token price; Flare is faster. A request for a model that OpenAI has retired
+runs on its replacement and says so. Model names, dates and prices all live in `lib/models.ts`.
 
----
+## Deploy
 
-## Deploy (one time, ~10 min)
+The Vercel project is connected to this repository, so **merging to `main` deploys to production**. Other branches get a
+preview deployment.
 
-You run these — they need your Vercel + OpenAI login.
+For a new project: import the repository in Vercel, connect a Blob store under **Storage**, add `OPENAI_API_KEY` and
+`MCP_SECRET` under **Settings > Environment Variables**, and redeploy. `.env.example` lists every setting.
 
-### 1. Install deps
+To undo a bad release: **Vercel > Deployments**, open the last good one, then **Instant Rollback**.
+
+## Connect to Claude
+
+In claude.ai, open **Settings > Connectors > Add custom connector** and paste:
+
+```
+https://YOUR-PROJECT.vercel.app/api/mcp?k=YOUR_MCP_SECRET
+```
+
+Anyone with this URL can spend your OpenAI credit, so keep it private and set a spend limit in OpenAI. To change the
+secret, edit `MCP_SECRET`, redeploy, and update the connector.
+
+After an update that adds tools, disconnect and reconnect the connector if Claude still shows the old list.
+
+## Work on it
 
 ```bash
-cd C:\Users\ramim\openai-image-remote-mcp
 npm install
+cp .env.example .env.local
+npm run dev        # http://localhost:3000/api/mcp?k=...
+npm run check      # types, tests and build
 ```
 
-### 2. Log in to Vercel + link the project
+The tests run against stand-ins for OpenAI and Vercel Blob, so they cost nothing.
 
-```bash
-npm i -g vercel      # if you don't have the CLI
-vercel login
-vercel link          # create a new project when prompted
-```
+| File | Job |
+| --- | --- |
+| `app/api/mcp/route.ts` | MCP endpoint and access check |
+| `app/api/health/route.ts` | Health check |
+| `lib/tools.ts` | The tools and their descriptions |
+| `lib/models.ts` | Models, automatic choice, retirement dates, prices |
+| `lib/options.ts` | Option rules, checked before any money is spent |
+| `lib/openai.ts` | OpenAI calls, retries, time limit, error hints |
+| `lib/fetch-image.ts` | Safe download of source images |
+| `lib/storage.ts` | Saving, listing and deleting in Blob |
+| `lib/media.ts`, `lib/result.ts` | File types, previews and replies |
 
-### 3. Enable Blob storage (for hosting the images)
+## Good to know
 
-- Go to https://vercel.com/dashboard → your project → **Storage** → **Create** → **Blob**.
-- This auto-adds `BLOB_READ_WRITE_TOKEN` to the project.
-
-### 4. Set the env vars
-
-Invent a long random secret (keep it OUT of this repo). Generate one with:
-
-```bash
-node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
-```
-
-```bash
-vercel env add OPENAI_API_KEY production
-# paste your OpenAI key when prompted
-
-vercel env add MCP_SECRET production
-# paste the secret above
-```
-
-(You can also add them in the dashboard: Project → Settings → Environment Variables.)
-
-### 5. Deploy
-
-```bash
-vercel deploy --prod
-```
-
-Note the production URL it prints, e.g. `https://openai-image-remote-mcp.vercel.app`.
-
----
-
-## Your connector URL
-
-Combine the deploy URL + `/api/mcp` + the secret:
-
-```
-https://YOUR-PROJECT.vercel.app/api/mcp?k=<YOUR_MCP_SECRET>
-```
-
-Keep this URL private — anyone who has it can spend your OpenAI credits.
-
----
-
-## Add it to claude.ai
-
-1. https://claude.ai → **Settings** → **Connectors** → **Add custom connector**.
-2. Paste the connector URL above.
-3. Save. Claude will connect and list `generate_image` + `edit_image`.
-4. In a chat / Design, say: *"use the openai-image connector to generate ..."*.
-
-If claude.ai insists on OAuth and refuses the URL, tell Claude Code — the code is structured so an
-OAuth layer can be added; that's the fallback.
-
----
-
-## Test before wiring it up
-
-Use the MCP inspector against your deployed URL:
-
-```bash
-npx @modelcontextprotocol/inspector
-# transport: Streamable HTTP
-# url: https://YOUR-PROJECT.vercel.app/api/mcp?k=<secret>
-```
-
-You should see the two tools and be able to call `generate_image`.
-
----
-
-## Local dev (optional)
-
-```bash
-cp .env.example .env.local   # fill in OPENAI_API_KEY, MCP_SECRET, BLOB_READ_WRITE_TOKEN
-npm run dev
-# endpoint: http://localhost:3000/api/mcp?k=<secret>
-```
-
----
-
-## Cost
-
-Same as the OpenAI image API: roughly $0.005 (low/mini) up to ~$0.21 (flagship/high) per image.
-Tell Claude "use low quality" while iterating. Plus Vercel Blob storage/bandwidth (free tier is
-generous). Set an OpenAI spend limit as a backstop.
+- Image URLs are public but hard to guess. Do not make private images with this server.
+- Rate limits and server errors are retried up to 3 times. A timeout is not, because OpenAI may already have charged for it.
+- `edit_image` refuses private network addresses, files over 20 MB and anything that is not an image.
+- Costs are estimates from OpenAI's published token prices. The OpenAI usage page has the real figure.

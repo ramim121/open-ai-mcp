@@ -1,7 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // The MCP route talks to OpenAI + Vercel Blob from the server only.
-  // Nothing needs the browser bundle, so keep the default (server) runtime.
+  poweredByHeader: false,
+  // sharp is a native module, so load it from node_modules instead of bundling it.
+  serverExternalPackages: ["sharp"],
 };
 
 export default nextConfig;

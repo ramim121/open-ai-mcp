@@ -71,7 +71,9 @@ export function buildOptions(o: ImageOptions, modelId: string, hasMask = false):
   const fields: Record<string, unknown> = { quality, output_format: format, n: o.n ?? 1 };
   if (size) fields.size = size;
   if (o.complexity) fields.complexity = o.complexity;
-  if (o.background) fields.background = o.background;
+  // Without this, SVG files can come back with a solid black background.
+  const background = o.background ?? (format === "svg" ? "transparent" : undefined);
+  if (background) fields.background = background;
   if (o.output_compression !== undefined) fields.output_compression = o.output_compression;
   if (o.frame_count !== undefined) fields.frame_count = o.frame_count;
   if (o.frame_duration_ms !== undefined) fields.frame_duration_ms = o.frame_duration_ms;

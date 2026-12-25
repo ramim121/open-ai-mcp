@@ -1,7 +1,7 @@
 /** Every environment variable the server reads, in one place. Read lazily so tests can change them. */
 
 export const SERVER_NAME = "openai-image-remote-mcp";
-export const SERVER_VERSION = "2.0.0";
+export const SERVER_VERSION = "2.0.1";
 
 /** Folder inside the Blob store. list_images and delete_image never look outside it. */
 export const IMAGE_PREFIX = "images/";
@@ -33,8 +33,8 @@ export function config() {
     openaiBaseUrl: (env.OPENAI_BASE_URL?.trim() || "https://api.openai.com/v1").replace(/\/+$/, ""),
     /** Overrides what "auto" uses for everyday images. */
     defaultModel: env.OPENAI_IMAGE_MODEL?.trim() || undefined,
-    /** Text model that writes SVG output. Only needed if OpenAI asks for svg.model. */
-    svgModel: env.OPENAI_SVG_MODEL?.trim() || undefined,
+    /** Text model that writes SVG files. "off" leaves the choice to OpenAI, for accounts that cannot pick one. */
+    svgModel: env.OPENAI_SVG_MODEL?.trim() || "gpt-6-luna",
     /** One OpenAI call. Must stay below the route's maxDuration (300 s) to leave time for uploads. */
     openaiTimeoutMs: positiveInt(env.OPENAI_TIMEOUT_MS, 270_000),
     /** Local development only. Vercel always sets VERCEL, which turns this off. */

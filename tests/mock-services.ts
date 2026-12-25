@@ -61,6 +61,9 @@ export async function startMocks() {
         data: Array.from({ length: Number(field("n") ?? 1) }, () => ({ b64_json: b64 })),
         size: "1024x1024",
         quality: field("quality"),
+        ...(field("output_format") === "svg" && {
+          svg_usage: { model: "gpt-6-luna", input_tokens: 1000, output_tokens: 800, total_tokens: 1800 },
+        }),
         usage: { input_tokens: 100, output_tokens: 1000, total_tokens: 1100, input_tokens_details: { text_tokens: 100, image_tokens: 0 } },
       }),
     );

@@ -85,6 +85,8 @@ describe("protocol", () => {
       expect.arrayContaining(["prompt", "size", "quality", "n", "model", "include_base64"]));
     expect(Object.keys(tools.edit_image.inputSchema.properties)).toEqual(
       expect.arrayContaining(["image_url", "prompt", "mask_url", "size", "quality", "model", "include_base64"]));
+    expect(tools.generate_image.inputSchema.properties.frame_count).toMatchObject({ type: "integer", minimum: 2, maximum: 16 });
+    expect(tools.edit_image.inputSchema.properties.reference_image_urls).toMatchObject({ type: "array" });
     expect(tools.delete_image.annotations.destructiveHint).toBe(true);
   });
 });
@@ -147,10 +149,30 @@ describe("generate_image", () => {
     expect(r.text).toContain("retired");
   });
 
-  it("names the SVG author model only when one is configured", async () => {
-    env({ OPENAI_SVG_MODEL: "some-text-model" });
-    await call("generate_image", { prompt: "x", output_format: "svg" });
-    expect(JSON.parse(mock.openaiCalls[0]!.body.toString()).svg).toEqual({ model: "some-text-model" });
+  it.each([
+    ["", { model: "gpt-6-luna" }],
+    ["other", { model: "other" }],
+    ["off", undefined],
+  ])("asks for a transparent SVG and names its author model (%s)", async (setting, svg) => {
+    env({ OPENAI_SVG_MODEL: setting });
+    const r = await call("generate_image", { prompt: "x", output_format: "svg" });
+    const sent = JSON.parse(mock.openaiCalls[0]!.body.toString());
+    expect(sent.svg).toEqual(svg);
+    expect(sent.background).toBe("transparent");
+    expect(r.text).toContain("about $0.0310"); // 0.0305 for the image and 0.0005 for the text model
+  });
+
+  it("accepts numbers and lists sent as text by a client with an old tool list", async () => {
+    env();
+    const gif = { prompt: "x", output_format: "gif" };
+    expect((await call("generate_image", { ...gif, frame_count: "4" })).isError).toBe(false);
+    expect(JSON.parse(mock.openaiCalls[0]!.body.toString()).frame_count).toBe(4);
+    expect((await call("generate_image", { ...gif, frame_count: "99" })).isError).toBe(true);
+    mock.files.set("/a", { raw: mock.png });
+    const url = `${mock.hostUrl}/a`;
+    const r = await call("edit_image", { image_url: url, reference_image_urls: JSON.stringify([url, url]), prompt: "x" });
+    expect(r.isError).toBe(false);
+    expect(mock.openaiCalls[1]!.body.toString("latin1").split('name="image[]"')).toHaveLength(4);
   });
 
   it("refuses a bad request without calling OpenAI", async () => {
@@ -173,7 +195,7 @@ describe("when OpenAI fails", () => {
     [{ status: 429, body: { error: { code: "insufficient_quota", message: "quota" } } }, "out of credit"],
     [{ status: 401, body: { error: { message: "bad key" } } }, "Check OPENAI_API_KEY"],
     [{ status: 400, body: { error: { code: "moderation_blocked", message: "no" } } }, "Reword the prompt"],
-    [{ status: 400, body: { error: { message: "SVG generation requires 'svg.model'." } } }, "Pass svg_model"],
+    [{ status: 400, body: { error: { message: "SVG generation requires 'svg.model'." } } }, "as svg_model"],
   ])("explains %o and does not retry", async (answer, expected) => {
     env();
     mock.queue.push(answer);
@@ -294,7 +316,7 @@ describe("status", () => {
 
   it("health is public but shows settings only with the secret, and never their values", async () => {
     env();
-    expect(await health(new Request("https://x.test/api/health")).json()).toEqual({ status: "ok", version: "2.0.0" });
+    expect(await health(new Request("https://x.test/api/health")).json()).toEqual({ status: "ok", version: "2.0.1" });
     const text = await health(new Request(`https://x.test/api/health?k=${SECRET}`)).text();
     expect(JSON.parse(text).configured).toEqual({ openaiKey: true, blobStorage: true });
     expect(text).not.toContain("sk-test");

@@ -9,6 +9,21 @@ import { buildOptions, FORMATS, QUALITIES, type ImageOptions } from "./options";
 import { errorResult, imageResult, textResult, type ToolResult } from "./result";
 import { deleteImage, listImages, saveImages } from "./storage";
 
+/**
+ * Claude keeps a connector's tool list until it reconnects, and sends arguments it does not know yet as text.
+ * Accept "4" for 4 and "[...]" for a list, so new options work before the reconnect.
+ */
+function lenient<T extends z.ZodType>(schema: T) {
+  return z.preprocess((value) => {
+    if (typeof value !== "string") return value;
+    try {
+      return JSON.parse(value) as unknown;
+    } catch {
+      return value;
+    }
+  }, schema);
+}
+
 const prompt = z.string().trim().min(1).max(LIMITS.promptChars);
 
 /** Options shared by generate_image and edit_image. */
@@ -31,11 +46,11 @@ const imageOptions = {
   output_format: z.enum(FORMATS).optional().describe(
     "Default png. webp or jpeg for smaller web images, svg for logos and icons, gif for a short animation.",
   ),
-  output_compression: z.number().int().min(0).max(100).optional().describe("0 to 100, for webp and jpeg only."),
+  output_compression: lenient(z.number().int().min(0).max(100)).optional().describe("0 to 100, for webp and jpeg only."),
   n: z.number().int().min(1).max(LIMITS.variations).optional().describe("Variations, 1 to 4. Each one is charged."),
-  frame_count: z.number().int().min(2).max(16).optional().describe("GIF only. Default 9."),
-  frame_duration_ms: z.number().int().min(20).max(2000).optional().describe("GIF only. Default 200."),
-  svg_model: z.string().max(60).optional().describe("SVG only, and only if an error asks for it: an OpenAI text model."),
+  frame_count: lenient(z.number().int().min(2).max(16)).optional().describe("GIF only. Default 9."),
+  frame_duration_ms: lenient(z.number().int().min(20).max(2000)).optional().describe("GIF only. Default 200."),
+  svg_model: z.string().max(60).optional().describe("SVG only: the OpenAI text model that writes the file. Leave out unless asked."),
   include_base64: z.boolean().optional().describe(
     "Also return the full file as base64, for a sandbox that cannot open the URL. Use webp or jpeg to keep it small.",
   ),
@@ -64,7 +79,7 @@ async function run(
   };
   if (options.output_format === "svg") {
     const author = options.svg_model ?? config().svgModel;
-    if (author) fields.svg = { model: author };
+    if (author !== "off") fields.svg = { model: author };
   }
   const { json, files } = await call(fields);
   const generatedMs = Date.now() - started;
@@ -142,7 +157,7 @@ export function registerTools(server: McpServer) {
       inputSchema: z.object({
         prompt: prompt.describe("What to change, and what to keep as it is."),
         image_url: z.url().optional().describe("Public URL of the image to change."),
-        reference_image_urls: z.array(z.url()).max(LIMITS.editImages - 1).optional()
+        reference_image_urls: lenient(z.array(z.url()).max(LIMITS.editImages - 1)).optional()
           .describe("More images to use as references."),
         mask_url: z.url().optional()
           .describe("PNG the same size as the first image. Its transparent area marks what to change."),

@@ -89,6 +89,22 @@ export type Usage = {
   input_tokens_details?: { text_tokens?: number; image_tokens?: number };
 };
 
+/** USD per 1M tokens for text models that may write SVG files. */
+const TEXT_PRICES: Record<string, { in: number; out: number }> = {
+  "gpt-6-luna": { in: 0.1, out: 0.5 },
+  "gpt-6.1-terra": { in: 1, out: 5 },
+  "gpt-6.1-sol": { in: 2, out: 10 },
+};
+
+export type SvgUsage = { model?: string; input_tokens?: number; output_tokens?: number; total_tokens?: number };
+
+/** Estimated USD for writing the SVG file, or undefined for a model whose price we do not know. */
+export function estimateSvgCost(usage: SvgUsage): number | undefined {
+  const price = TEXT_PRICES[usage.model ?? ""];
+  if (!price || usage.output_tokens === undefined) return undefined;
+  return ((usage.input_tokens ?? 0) * price.in + usage.output_tokens * price.out) / 1_000_000;
+}
+
 /** Estimated USD for one call, or undefined when OpenAI sent no usage. */
 export function estimateCost(modelId: string, usage: Usage | undefined): number | undefined {
   const info = MODELS[modelId];

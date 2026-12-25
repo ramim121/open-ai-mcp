@@ -18,8 +18,8 @@ Both image tools take `model`, `size`, `quality`, `complexity`, `background`, `o
 `output_compression`, `n`, `frame_count`, `frame_duration_ms` and `include_base64`. Each result has the URL, a small
 preview, the time taken and the estimated cost.
 
-SVG and GIF depend on what OpenAI has enabled for your account. If SVG fails and asks for `svg.model`, set
-`OPENAI_SVG_MODEL`.
+SVG files are written by a cheap text model, `gpt-6-luna`, and get a transparent background unless you ask for another.
+Change the model with `OPENAI_SVG_MODEL`, or pass `svg_model` for one image.
 
 ### Which model runs
 

@@ -1,7 +1,7 @@
 import type { CallToolResult } from "@modelcontextprotocol/server";
 import { LIMITS } from "./config";
 import { preview } from "./media";
-import { estimateCost, type ModelChoice } from "./models";
+import { estimateCost, estimateSvgCost, type ModelChoice } from "./models";
 import type { ImagesResponse } from "./openai";
 
 export type ToolResult = CallToolResult;
@@ -24,9 +24,11 @@ export async function imageResult(r: {
 }): Promise<ToolResult> {
   const { urls, files, choice, json } = r;
   const facts = [choice.id, json.size, json.quality && `${json.quality} quality`, `${Math.round(r.ms / 1000)} s`];
+  const svg = json.svg_usage;
+  const svgCost = svg && estimateSvgCost(svg);
   const cost = estimateCost(choice.id, json.usage);
-  if (cost !== undefined) facts.push(`about $${cost.toFixed(4)}`);
-  if (json.svg_usage) facts.push(`plus ${json.svg_usage.total_tokens ?? "some"} SVG text tokens on ${json.svg_usage.model ?? "a text model"}`);
+  if (cost !== undefined) facts.push(`about $${(cost + (svgCost ?? 0)).toFixed(4)}`);
+  if (svg && svgCost === undefined) facts.push(`plus ${svg.total_tokens ?? "some"} text tokens on ${svg.model ?? "a text model"}`);
 
   const lines = [
     urls.length === 1 ? "Public URL (embed in <img src> or markdown):" : `${urls.length} public URLs:`,

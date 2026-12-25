@@ -1,10 +1,10 @@
 import { config } from "./config";
-import type { Usage } from "./models";
+import type { SvgUsage, Usage } from "./models";
 
 export type ImagesResponse = {
   data?: Array<{ b64_json?: string }>;
   usage?: Usage;
-  svg_usage?: { model?: string; total_tokens?: number };
+  svg_usage?: SvgUsage;
   model?: string;
   size?: string;
   quality?: string;
@@ -25,7 +25,7 @@ function hint(status: number, body: ErrorBody): string {
   }
   if (code === "moderation_blocked") return " OpenAI's safety system refused this request. Reword the prompt.";
   if (/verif/i.test(message) && status === 403) return " Verify the organization in the OpenAI platform settings.";
-  if (/svg\.model/.test(message)) return " Pass svg_model with an OpenAI text model, or set OPENAI_SVG_MODEL on the server.";
+  if (/svg\.model/.test(message)) return " Pass another OpenAI text model as svg_model, or set OPENAI_SVG_MODEL on the server.";
   if (/sheet fits/i.test(message)) return " Use a smaller size, such as 512x512, or fewer frames.";
   return "";
 }

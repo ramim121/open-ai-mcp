@@ -1,6 +1,6 @@
 {
   "name": "openai-image-remote-mcp",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "private": true,
   "description": "Remote MCP server (Streamable HTTP) that generates/edits images with your OpenAI key, hosts them on Vercel Blob, and returns public URLs. For use as a claude.ai custom connector.",
   "scripts": {

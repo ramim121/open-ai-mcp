@@ -189,3 +189,12 @@ code { font: 500 0.9em/1.4 var(--till); font-variation-settings: "wdth" 88; over
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+@media (max-width: 430px) {
+  .top { gap: 0.6rem; }
+  .mark { font-size: 0.95rem; }
+  .top nav { gap: 0.7rem; font-size: 0.84rem; }
+  .bars { gap: 0.3rem; }
+  .bars b { font-size: 0.78rem; }
+  .bars small { font-size: 0.625rem; }
+}

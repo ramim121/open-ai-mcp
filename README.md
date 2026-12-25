@@ -1,5 +1,7 @@
 # OpenAI image MCP server
 
+**Live site:** https://open-ai-mcp-blush.vercel.app
+
 A remote MCP server that gives Claude OpenAI's image models. It makes and edits images with **your** OpenAI key, stores
 them in **Vercel Blob** and returns **public URLs** that work in pages, slides and documents. It is built for one person,
 as a custom connector on claude.ai.

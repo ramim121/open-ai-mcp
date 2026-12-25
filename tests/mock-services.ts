@@ -69,7 +69,8 @@ export async function startMocks() {
     );
   });
 
-  const blobHost = "https://teststore.public.blob.vercel-storage.com/";
+  const STORE_HOST = "https://teststore.public.blob.vercel-storage.com/";
+  let blobHost = STORE_HOST;
   const blob = await listen(async (req, res) => {
     const body = await read(req);
     const url = new URL(req.url!, "http://x");
@@ -111,7 +112,8 @@ export async function startMocks() {
 
   return {
     openaiCalls, queue, blobs, files, png, output, openaiUrl: openai.url, blobUrl: blob.url, hostUrl: host.url,
-    reset() { openaiCalls.length = 0; queue.length = 0; blobs.clear(); files.clear(); },
+    set storeHost(host: string) { blobHost = host; },
+    reset() { blobHost = STORE_HOST; openaiCalls.length = 0; queue.length = 0; blobs.clear(); files.clear(); },
     async stop() { for (const s of [openai, blob, host]) { s.server.closeAllConnections(); s.server.close(); } },
   };
 }

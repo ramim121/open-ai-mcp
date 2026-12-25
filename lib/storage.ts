@@ -1,6 +1,7 @@
 import { del, head, list, put } from "@vercel/blob";
 import { IMAGE_PREFIX } from "./config";
 import { EXTENSION, sniff } from "./media";
+import { SHOWCASE_URLS } from "./showcase";
 
 export type StoredImage = { url: string; name: string; bytes: number; createdAt: Date };
 
@@ -54,5 +55,6 @@ export async function deleteImage(url: string): Promise<void> {
   if (!path.startsWith(IMAGE_PREFIX) || path.includes("..")) throw new Error("not an image made by this server");
   const blob = await head(path); // throws when it is not in this store
   if (blob.url !== url.split(/[?#]/)[0]) throw new Error("not in this server's storage");
+  if (SHOWCASE_URLS.has(blob.url)) throw new Error("shown on the landing page, so it is kept");
   await del(blob.url);
 }

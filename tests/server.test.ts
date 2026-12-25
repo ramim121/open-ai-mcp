@@ -2,6 +2,7 @@ import sharp from "sharp";
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { GET as health } from "@/app/api/health/route";
 import { GET, POST } from "@/app/api/mcp/route";
+import { SHOWCASE_URLS } from "@/lib/showcase";
 import { makePng, startMocks, type Mock } from "./mock-services";
 
 const SECRET = "test-secret";
@@ -302,6 +303,17 @@ describe("library", () => {
     const foreign = await call("delete_image", { image_urls: ["https://else.where/images/x.png"] });
     expect(foreign.isError).toBe(true);
   });
+});
+
+it("never deletes an image that the landing page shows", async () => {
+  env();
+  const url = [...SHOWCASE_URLS][0]!;
+  const path = new URL(url).pathname.slice(1);
+  mock.blobs.set(path, { body: mock.png, type: "image/png", uploadedAt: new Date().toISOString() });
+  mock.storeHost = `${new URL(url).origin}/`;
+  const r = await call("delete_image", { image_urls: [url] });
+  expect(r.text).toContain("shown on the landing page");
+  expect(mock.blobs.has(path)).toBe(true);
 });
 
 describe("status", () => {

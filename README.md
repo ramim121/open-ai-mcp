@@ -41,7 +41,7 @@ To undo a bad release: **Vercel > Deployments**, open the last good one, then **
 
 ## Connect to Claude
 
-In claude.ai, open **Settings > Connectors > Add custom connector** and paste:
+In Claude, open **Customize > Connectors > Add custom connector** and paste:
 
 ```
 https://YOUR-PROJECT.vercel.app/api/mcp?k=YOUR_MCP_SECRET

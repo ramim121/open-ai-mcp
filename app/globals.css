@@ -181,7 +181,7 @@ code { font: 500 0.9em/1.4 var(--till); font-variation-settings: "wdth" 88; over
   .tools li span { grid-row: auto; }
   .steps > li { grid-template-columns: 6rem minmax(0, 1fr); }
   .steps > li > * { grid-column: 2; }
-  .steps > li::before { grid-row: 1 / 9; }
+  .steps > li::before { grid-area: 1 / 1; }
   .errors div, .settings div { grid-template-columns: 1fr 1.4fr; gap: 2rem; }
 }
 

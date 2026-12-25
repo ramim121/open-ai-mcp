@@ -27,18 +27,16 @@ export default function Home() {
     <>
       <section className="hero">
         <div className="hero-picture"><Picture example={show.teaStall} sizes="100vw" priority /></div>
+        <h1>This picture cost four&nbsp;cents.</h1>
         <div className="hero-words">
-          <h1>This picture cost four cents.</h1>
           <p>
             Ask Claude for an image. This server draws it with GPT Image 2.6 on your own OpenAI key, keeps the file and
             hands back a link with the price.
           </p>
           <Link className="button" href="/setup">Set up your own</Link>
         </div>
-        <div className="hero-slip">
-          <Receipt example={show.teaStall} />
-          <Prompt example={show.teaStall} />
-        </div>
+        <Receipt example={show.teaStall} />
+        <Prompt example={show.teaStall} />
       </section>
 
       <section className="ladder" aria-labelledby="ladder-title">
@@ -76,7 +74,7 @@ export default function Home() {
 
         <article className="show swap">
           <div className="copy">
-            <h2>Change two words, keep the rest</h2>
+            <h2>Change two details, keep the rest</h2>
             <p>The Growth price and the Business support hours change. Every other line stays where it was.</p>
             <fieldset className="switch">
               <legend className="hidden">Version</legend>

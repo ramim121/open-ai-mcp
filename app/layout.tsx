@@ -31,7 +31,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </header>
         <main id="main">{children}</main>
         <footer className="foot">
-          <p>Every picture on this site was made by this server, with the prompt shown beside it.</p>
+          <p>Every picture on this site was made by this server.</p>
           <p>A personal project. Not made or endorsed by OpenAI, Anthropic or Vercel.</p>
         </footer>
       </body>

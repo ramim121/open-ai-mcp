@@ -54,15 +54,16 @@ h2 + p { margin-top: 0.9rem; max-width: 34rem; }
 .prompt p { font: 400 0.8125rem/1.7 var(--till); font-variation-settings: "wdth" 88; white-space: pre-line; max-width: 62ch; overflow-wrap: anywhere; }
 
 /* Hero */
-.hero { background: var(--deep); color: #fff; display: grid; grid-template-columns: 1fr; }
+.hero { background: var(--deep); color: #fff; display: grid; grid-template-columns: minmax(0, 1fr); }
 .hero-picture { overflow: hidden; }
 .hero-picture img { animation: settle 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 @keyframes settle { from { transform: scale(1.06); } }
-.hero-words { padding: 2rem var(--edge) 0; }
+.hero { padding-bottom: 2.5rem; }
+.hero > :not(.hero-picture) { margin-inline: var(--edge); }
+.hero h1 { margin-top: 1.75rem; }
 .hero-words p { margin: 1.1rem 0 1.6rem; max-width: 34rem; font-size: 1.15rem; color: var(--mist); }
-.hero-slip { padding: 2rem var(--edge) 2.5rem; }
-.hero-slip .receipt { max-width: 19rem; }
-.hero-slip .prompt { margin-top: 1rem; }
+.hero .receipt { margin-top: 2rem; max-width: 19rem; }
+.hero .prompt { margin-top: 1rem; }
 
 /* Quality ladder. The bars are the control, and their heights are the prices. */
 .ladder { background: var(--orange); display: grid; }
@@ -150,14 +151,12 @@ code { font: 500 0.9em/1.4 var(--till); font-variation-settings: "wdth" 88; over
 
 @media (min-width: 901px) {
   .hero { grid-template-columns: repeat(12, 1fr); grid-template-rows: auto auto; }
-  .hero-picture { grid-column: 4 / -1; grid-row: 1 / 3; }
-  .hero-picture img { height: 100%; max-height: 50rem; object-fit: cover; }
-  .hero-words { grid-column: 1 / 8; grid-row: 1; align-self: end; z-index: 1; padding: 0 0 0 var(--edge); margin: 22rem 0 -7.5rem; }
-  .hero-words h1 { text-shadow: 0 2px 30px rgb(6 26 31 / 0.65); }
-  .hero-words p, .hero-words .button { position: relative; }
-  .hero-words p { max-width: 22rem; }
-  .hero-slip { grid-column: 1 / -1; grid-row: 3; display: grid; grid-template-columns: 19rem 1fr; gap: 3rem; padding-top: 9.5rem; align-items: start; }
-  .hero-slip .prompt { margin-top: 0; }
+  .hero-picture { grid-column: 4 / -1; grid-row: 1; }
+  .hero-picture img { height: min(46rem, calc(100svh - 9rem)); min-height: 30rem; object-fit: cover; }
+  .hero h1 { grid-column: 1 / -1; grid-row: 1; align-self: end; z-index: 1; margin-bottom: -0.42em; font-size: clamp(3rem, 6.6vw, 6.5rem); text-shadow: 0 2px 30px rgb(6 26 31 / 0.65); }
+  .hero-words { grid-column: 1 / 6; grid-row: 2; padding-top: 4.5rem; }
+  .hero .receipt { grid-column: 6 / 9; grid-row: 2; margin: 5rem 0 0; max-width: none; align-self: start; }
+  .hero .prompt { grid-column: 9 / -1; grid-row: 2; margin: 5rem var(--edge) 0 2rem; }
   .ladder { grid-template-columns: 1fr 1fr; align-items: stretch; }
   .ladder-words { align-self: center; padding-right: 3rem; }
   .birds img { height: 100%; object-fit: cover; }

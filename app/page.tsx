@@ -79,7 +79,7 @@ export default function Home() {
           <article className="card half">
             <div className="media poster"><Picture example={show.festivalPoster} sizes="(max-width: 720px) 80vw, 380px" /></div>
             <div className="card-body">
-              <h3>Text in English and Bangla</h3>
+              <h3>Accurate text, Bangla included</h3>
               <p>Four lines of Bangla, copied exactly. Bangla prompts go to the Sunburst model without being asked.</p>
               <Facts example={show.festivalPoster} />
               <Prompt example={show.festivalPoster} />

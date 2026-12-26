@@ -92,7 +92,7 @@ main > .hero { margin-top: clamp(2.5rem, 6vw, 5rem); display: grid; gap: 2.5rem;
 .address { margin-top: 2rem; }
 .address p { color: var(--soft); font-size: 0.8125rem; font-weight: 500; }
 .address div { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-top: 0.4rem; padding: 0.5rem 0.4rem 0.5rem 0.9rem; border: 1px solid var(--line); border-radius: 8px; background: var(--subtle); }
-.address code { min-width: 0; overflow-wrap: anywhere; font-size: 0.75rem; }
+.address code { min-width: 0; word-break: break-all; font-size: 0.75rem; }
 .call { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.65rem 1.25rem; border-bottom: 1px solid var(--line); background: var(--subtle); font-size: 0.8125rem; }
 .call code { font-size: 0.8125rem; font-weight: 500; }
 .call span { color: var(--soft); }
@@ -195,9 +195,10 @@ tbody td:nth-child(2), tbody td:nth-child(3) { color: var(--ink); font-variant-n
   .grid > .half, .grid > .third { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; }
   .grid > .half { grid-column: span 3; }
   .grid > .third { grid-column: span 2; }
+  .third .card-body > p { min-height: 3.2em; }
   .tools li { grid-template-columns: 12rem 1fr auto; gap: 1.5rem; }
   .tools span { grid-row: auto; grid-column: auto; }
-  .combine { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3.2fr); }
+  .combine { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3.6fr); }
   .combine .inputs { grid-template-columns: minmax(0, 1fr); align-content: start; }
   .combine .result { border-top: 0; border-left: 1px solid var(--line); }
   .combine .card-body { grid-column: 1 / -1; }

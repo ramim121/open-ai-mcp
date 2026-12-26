@@ -1,8 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import { CheckIcon, CopyIcon } from "./icons";
 
-export function CopyButton({ text }: { text: string }) {
+/** `what` names the thing for screen readers, because a page has several of these buttons. */
+export function CopyButton({ text, what }: { text: string; what: string }) {
   const [label, setLabel] = useState("Copy");
   async function copy() {
     try {
@@ -13,5 +15,11 @@ export function CopyButton({ text }: { text: string }) {
     }
     setTimeout(() => setLabel("Copy"), 2000);
   }
-  return <button type="button" className="copy-button" onClick={copy} aria-live="polite">{label}</button>;
+  return (
+    <button type="button" className="copy-button" onClick={copy}>
+      {label === "Copied" ? <CheckIcon /> : <CopyIcon />}
+      <span aria-live="polite">{label}</span>
+      <span className="hidden"> {what}</span>
+    </button>
+  );
 }

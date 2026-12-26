@@ -1,7 +1,8 @@
-import type { Metadata, Viewport } from "next";
+import type { Metadata } from "next";
 import { Geist, Geist_Mono, Noto_Sans_Bengali } from "next/font/google";
 import Link from "next/link";
 import { Mark } from "@/components/icons";
+import { ThemeButton } from "@/components/theme-button";
 import "./globals.css";
 
 const sans = Geist({ subsets: ["latin"], variable: "--font-sans" });
@@ -14,17 +15,13 @@ export const metadata: Metadata = {
   description: "Ask Claude for a picture. This server draws it with GPT Image 2.6, hosts it and sends back a link and the cost.",
 };
 
-export const viewport: Viewport = {
-  colorScheme: "light dark",
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0c0d0e" },
-  ],
-};
+/** Runs in <head> before the first paint, so a saved dark choice never flashes light. */
+const THEME_SCRIPT = `try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch{}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${sans.variable} ${mono.variable} ${bangla.variable}`}>
+    <html lang="en" className={`${sans.variable} ${mono.variable} ${bangla.variable}`} suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} /></head>
       <body>
         <a className="skip" href="#main">Skip to content</a>
         <header className="site-header">
@@ -35,6 +32,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Link href="/#examples">Examples</Link>
               <Link href="/#pricing">Pricing</Link>
               <Link href="/setup">Setup<span className="on-page"> guide</span></Link>
+              <ThemeButton />
             </nav>
           </div>
         </header>

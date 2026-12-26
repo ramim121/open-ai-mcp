@@ -18,4 +18,10 @@ export const CopyIcon = () => (
 
 export const CheckIcon = () => <svg {...line}><path d="m3 8.5 3.25 3.25L13 5" /></svg>;
 
+export const MoonIcon = () => <svg {...line} className="moon"><path d="M13.5 9.6A5.9 5.9 0 0 1 6.4 2.5a5.9 5.9 0 1 0 7.1 7.1z" /></svg>;
+
+export const SunIcon = () => (
+  <svg {...line} className="sun"><circle cx="8" cy="8" r="2.75" /><path d="M8 1.25v1.5M8 13.25v1.5M1.25 8h1.5M13.25 8h1.5M3.23 3.23l1.06 1.06M11.71 11.71l1.06 1.06M3.23 12.77l1.06-1.06M11.71 4.29l1.06-1.06" /></svg>
+);
+
 export const ArrowIcon = () => <svg {...line}><path d="M3 8h10M9 4l4 4-4 4" /></svg>;

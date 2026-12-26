@@ -3,7 +3,7 @@ const q=new URLSearchParams(location.search),g=(k,d)=>q.get(k)??d,w=+g('w',390),
 f.style.transform=`scale(${z})`;let out=[];
 setTimeout(()=>{for(let i=0;i<n;i++){const e=document.createElement('iframe');e.width=w;e.height=h;e.src=g('p','/');f.append(e);
 e.onload=async()=>{const d=e.contentDocument,W=e.contentWindow,r=d.documentElement;r.style.scrollBehavior='auto';r.style.scrollbarWidth='none';
-setInterval(()=>d.querySelectorAll('vercel-live-feedback').forEach(x=>x.remove()),200);if(g('pick',''))d.querySelectorAll('input[value="'+g('pick')+'"]').forEach(x=>x.click());if(dark){r.style.colorScheme='dark';r.style.setProperty('--lightningcss-light',' ');r.style.setProperty('--lightningcss-dark','initial');}
+d.head.insertAdjacentHTML('beforeend','<style>vercel-live-feedback{display:none!important}</style>');if(g('pick',''))d.querySelectorAll('input[value="'+g('pick')+'"]').forEach(x=>x.click());if(dark){r.style.colorScheme='dark';r.style.setProperty('--lightningcss-light',' ');r.style.setProperty('--lightningcss-dark','initial');}
 d.querySelectorAll('img').forEach(m=>m.loading='eager');
 if(g('open',''))d.querySelectorAll('details').forEach(x=>x.open=true);
 await new Promise(s=>setTimeout(s,800));W.scrollTo(0,(from+i)*(h-64));

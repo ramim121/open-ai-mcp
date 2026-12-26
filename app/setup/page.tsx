@@ -63,7 +63,7 @@ export default function Setup() {
           </Step>
           <Step n={2}>
             <p>This is the password that keeps strangers from spending your credit. Let your password manager make one with at least 40 letters and numbers and no symbols. On a computer, you can run this:</p>
-            <Code title="Terminal">{`node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`}</Code>
+            <Code title="Terminal command">{`node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`}</Code>
           </Step>
           <Step n={3}>
             <p>Put a copy of the code in your own GitHub account. In Vercel, choose <b>Add New</b>, then <b>Project</b>, pick the repository and deploy. The first version runs, but can&rsquo;t make pictures yet.</p>

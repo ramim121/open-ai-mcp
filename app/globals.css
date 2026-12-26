@@ -145,6 +145,7 @@ th, td { padding: 0.85rem 1.25rem; text-align: left; vertical-align: baseline; }
 thead th { background: var(--subtle); color: var(--soft); font-size: 0.8125rem; font-weight: 500; white-space: nowrap; }
 tbody tr { border-top: 1px solid var(--line); }
 tbody th { font-weight: 500; white-space: nowrap; }
+th small { display: none; }
 tbody td { color: var(--soft); }
 tbody td:nth-child(2), tbody td:nth-child(3) { color: var(--ink); font-variant-numeric: tabular-nums; }
 .fine { max-width: 46rem; margin-top: 1rem; color: var(--soft); font-size: 0.875rem; text-wrap: pretty; }
@@ -185,7 +186,9 @@ tbody td:nth-child(2), tbody td:nth-child(3) { color: var(--ink); font-variant-n
   .site-header nav { gap: 0; }
   .site-header nav a { padding-inline: 0.6rem; }
   th, td { padding-inline: 0.8rem; }
-  th:first-child { padding-left: 1rem; }
+  th:first-child { padding-left: 1rem; white-space: normal; }
+  th:last-child, td:last-child { display: none; }
+  th small { display: block; color: var(--soft); font-size: 0.8125rem; font-weight: 400; line-height: 1.45; }
 }
 
 @media (min-width: 48rem) {
@@ -202,6 +205,10 @@ tbody td:nth-child(2), tbody td:nth-child(3) { color: var(--ink); font-variant-n
   .combine .inputs { grid-template-columns: minmax(0, 1fr); align-content: start; }
   .combine .result { border-top: 0; border-left: 1px solid var(--line); }
   .combine .card-body { grid-column: 1 / -1; }
+}
+
+@media (min-width: 48rem) and (max-width: 59.99rem) {
+  .third .facts { display: grid; grid-template-columns: 1fr 1fr; }
 }
 
 @media (min-width: 60rem) {

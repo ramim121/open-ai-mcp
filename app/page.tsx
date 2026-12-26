@@ -41,8 +41,8 @@ export default function Home() {
         <div className="hero-words">
           <h1>Make and edit images in&nbsp;Claude</h1>
           <p className="lead">
-            A remote MCP server for Claude. Ask for an image, and it draws it with GPT Image 2.6 on your own OpenAI key,
-            keeps the file and hands back a link with the price.
+            A remote MCP server that draws with GPT Image 2.6 on your own OpenAI key. Ask Claude for an image, and you get
+            back a stored file, its link and what it cost.
           </p>
           <div className="actions">
             <Link className="button primary" href="/setup">Set up your own</Link>

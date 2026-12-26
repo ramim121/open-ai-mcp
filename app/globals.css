@@ -92,7 +92,7 @@ main > .hero { margin-top: clamp(2.5rem, 6vw, 5rem); display: grid; gap: 2.5rem;
 .address { margin-top: 2rem; }
 .address p { color: var(--soft); font-size: 0.8125rem; font-weight: 500; }
 .address div { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-top: 0.4rem; padding: 0.5rem 0.4rem 0.5rem 0.9rem; border: 1px solid var(--line); border-radius: 8px; background: var(--subtle); }
-.address code { min-width: 0; overflow-wrap: anywhere; font-size: 0.8125rem; }
+.address code { min-width: 0; overflow-wrap: anywhere; font-size: 0.75rem; }
 .call { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.65rem 1.25rem; border-bottom: 1px solid var(--line); background: var(--subtle); font-size: 0.8125rem; }
 .call code { font-size: 0.8125rem; font-weight: 500; }
 .call span { color: var(--soft); }
@@ -109,7 +109,7 @@ main > .hero { margin-top: clamp(2.5rem, 6vw, 5rem); display: grid; gap: 2.5rem;
 
 .grid { display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1fr); }
 .media { position: relative; border-bottom: 1px solid var(--line); background: var(--subtle); }
-.poster { display: grid; justify-items: center; align-content: start; gap: 1rem; padding: 1.5rem 1.25rem; }
+.poster { display: grid; justify-items: center; align-content: center; gap: 1rem; padding: 1.5rem 1.25rem; }
 .poster img { width: min(100%, 22rem); border-radius: 4px; box-shadow: 0 0 0 1px var(--line), 0 6px 20px rgb(0 0 0 / 0.08); }
 .poster .stack { justify-items: center; }
 .media.clear { background: repeating-conic-gradient(var(--check) 0 25%, var(--panel) 0 50%) 0 0 / 20px 20px; }
@@ -191,6 +191,8 @@ tbody td:nth-child(2), tbody td:nth-child(3) { color: var(--ink); font-variant-n
 @media (min-width: 48rem) {
   .grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .grid > .card { grid-column: 1 / -1; }
+  /* Picture and words share their row heights with the card beside them, so the text lines up. */
+  .grid > .half, .grid > .third { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; }
   .grid > .half { grid-column: span 3; }
   .grid > .third { grid-column: span 2; }
   .tools li { grid-template-columns: 12rem 1fr auto; gap: 1.5rem; }
@@ -202,7 +204,7 @@ tbody td:nth-child(2), tbody td:nth-child(3) { color: var(--ink); font-variant-n
 }
 
 @media (min-width: 60rem) {
-  main > .hero { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 4rem; align-items: center; }
+  main > .hero { grid-template-columns: minmax(0, 11fr) minmax(0, 12fr); gap: 3rem; align-items: center; }
   .quality { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
   .levels { display: flex; flex-direction: column; justify-content: center; padding: 2rem; }
   .guide { display: grid; grid-template-columns: minmax(0, 44rem) 15rem; justify-content: space-between; gap: 4rem; }

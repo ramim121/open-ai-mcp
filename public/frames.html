@@ -1,12 +1,12 @@
-<!doctype html><meta charset=utf-8><title>frames</title><style>body{margin:0;background:#888;overflow:hidden}#f{display:flex;gap:10px;transform-origin:0 0}iframe{border:0;flex:none;background:#fff}#log{position:fixed;bottom:0;right:0;background:#ff0;font:12px monospace;color:#000}</style><div id=f aria-hidden=true inert></div><pre id=log></pre><script>
+<!doctype html><meta charset=utf-8><title>frames</title><style>body{margin:0;background:#888;overflow:hidden}#f{display:flex;gap:10px;transform-origin:0 0}iframe{border:0;scrollbar-width:none;flex:none;background:#fff}#log{position:fixed;bottom:0;right:0;background:#ff0;font:12px monospace;color:#000}</style><div id=f aria-hidden=true inert></div><pre id=log>frames load soon</pre><script>
 const q=new URLSearchParams(location.search),g=(k,d)=>q.get(k)??d,w=+g('w',390),h=+g('h',980),n=+g('n',4),from=+g('from',0),z=+g('z',1),dark=g('dark','')==='1';
 f.style.transform=`scale(${z})`;let out=[];
 setTimeout(()=>{for(let i=0;i<n;i++){const e=document.createElement('iframe');e.width=w;e.height=h;e.src=g('p','/');f.append(e);
-e.onload=async()=>{const d=e.contentDocument,W=e.contentWindow,r=d.documentElement;r.style.scrollBehavior='auto';
+e.onload=async()=>{const d=e.contentDocument,W=e.contentWindow,r=d.documentElement;r.style.scrollBehavior='auto';r.style.scrollbarWidth='none';
 setInterval(()=>d.querySelectorAll('vercel-live-feedback').forEach(x=>x.remove()),200);if(g('pick',''))d.querySelectorAll('input[value="'+g('pick')+'"]').forEach(x=>x.click());if(dark){r.style.colorScheme='dark';r.style.setProperty('--lightningcss-light',' ');r.style.setProperty('--lightningcss-dark','initial');}
 d.querySelectorAll('img').forEach(m=>m.loading='eager');
 if(g('open',''))d.querySelectorAll('details').forEach(x=>x.open=true);
 await new Promise(s=>setTimeout(s,800));W.scrollTo(0,(from+i)*(h-64));
 if(i==0){await new Promise(s=>setTimeout(s,3000));const bad=[...d.querySelectorAll('body *')].filter(x=>x.getBoundingClientRect().right>r.clientWidth+1&&!x.closest('.hidden,.table')).map(x=>x.tagName+'.'+x.className);
-log.textContent=`H ${r.scrollHeight} screens ${(r.scrollHeight/(h-64)).toFixed(1)} sw ${r.scrollWidth}/${r.clientWidth} over:${bad.slice(0,5)} imgs ${[...d.images].filter(m=>m.complete&&m.naturalWidth).length}/${d.images.length} font ${W.getComputedStyle(d.body).fontFamily.slice(0,30)}`}}}
-},2500)</script>
+if(log.isConnected)log.textContent=`H ${r.scrollHeight} screens ${(r.scrollHeight/(h-64)).toFixed(1)} sw ${r.scrollWidth}/${r.clientWidth} over:${bad.slice(0,5)} imgs ${[...d.images].filter(m=>m.complete&&m.naturalWidth).length}/${d.images.length} font ${W.getComputedStyle(d.body).fontFamily.slice(0,30)}`}}}
+if(g('clean',''))log.remove()},4500)</script>

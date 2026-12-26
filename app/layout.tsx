@@ -29,7 +29,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Link className="brand" href="/"><Mark />Image MCP</Link>
             <nav aria-label="Main">
               <Link className="on-page" href="/#tools">Tools</Link>
-              <Link href="/#examples">Examples</Link>
+              <Link className="roomy" href="/#examples">Examples</Link>
               <Link href="/#pricing">Pricing</Link>
               <Link href="/setup">Setup<span className="on-page"> guide</span></Link>
               <ThemeButton />

@@ -176,8 +176,9 @@ export default function Home() {
           <table>
             <thead><tr><th scope="col">Quality</th><th scope="col">Square</th><th scope="col">Wide or tall</th><th scope="col">Good for</th></tr></thead>
             <tbody>
+              {/* On phones the use sits under the name, and the last column is hidden. */}
               {PRICES.map(([name, square, wide, use]) => (
-                <tr key={name}><th scope="row">{name}</th><td>{square}</td><td>{wide}</td><td>{use}</td></tr>
+                <tr key={name}><th scope="row">{name}<small>{use}</small></th><td>{square}</td><td>{wide}</td><td>{use}</td></tr>
               ))}
             </tbody>
           </table>
